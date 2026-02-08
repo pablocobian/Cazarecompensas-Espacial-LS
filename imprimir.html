@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recompensas interesadas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body onload="window.print()">
+    <div id="app" class="container mt-5">
+        <h1 class="text-center border-bottom pb-3" id="recompensaTabla">RECOMPENSAS A CAZAR</h1>
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th id="tablaNombre">Nombre de la recompensa</th>
+                    <th id="tablaPlaneta">Planeta</th>
+                    <th id="tablaPuntuacion">Nivel de Amenaza</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-print">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        const datos = JSON.parse(localStorage.getItem('recompensaObjetivo'));
+        const tabla = document.getElementById('tabla-print');
+
+        if (datos) {
+            datos.forEach(recompensa => {
+                tabla.innerHTML += `
+                    <tr>
+                        <td>${recompensa.titulo}</td>
+                        <td>${recompensa.planeta}</td>
+                        <td>${recompensa.puntuacion}</td>
+                    </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>
